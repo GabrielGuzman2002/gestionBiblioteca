@@ -23,17 +23,22 @@ DROP TABLE IF EXISTS `cuentas`;
 CREATE TABLE `cuentas` (
   `id_cuenta` int NOT NULL AUTO_INCREMENT,
   `nombre_usuario` varchar(50) NOT NULL,
-  `contraseña` varchar(255) NOT NULL,
+  `contrasena` varchar(255) NOT NULL,
   `cargo` varchar(20) NOT NULL DEFAULT 'BIBLIOTECARIO',
   `estado` tinyint(1) NOT NULL DEFAULT '1',
   `fecha_creacion` date NOT NULL,
   PRIMARY KEY (`id_cuenta`),
   UNIQUE KEY `nombre_usuario` (`nombre_usuario`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 /*Data for the table `cuentas` */
 
 LOCK TABLES `cuentas` WRITE;
+
+insert  into `cuentas`(`id_cuenta`,`nombre_usuario`,`contrasena`,`cargo`,`estado`,`fecha_creacion`) values (1,'admin','1234@$%','ADMINISTRADOR',1,'2026-11-10');
+insert  into `cuentas`(`id_cuenta`,`nombre_usuario`,`contrasena`,`cargo`,`estado`,`fecha_creacion`) values (2,'gabriel','Gabriel123',' BIBLIOTECARIO',1,'2026-11-11');
+insert  into `cuentas`(`id_cuenta`,`nombre_usuario`,`contrasena`,`cargo`,`estado`,`fecha_creacion`) values (3,'Dylan','Dylan1@',' BIBLIOTECARIO',1,'2026-11-14');
+insert  into `cuentas`(`id_cuenta`,`nombre_usuario`,`contrasena`,`cargo`,`estado`,`fecha_creacion`) values (4,'Fernando','F3rn4an01@',' BIBLIOTECARIO',1,'2026-11-14');
 
 UNLOCK TABLES;
 
@@ -53,6 +58,13 @@ CREATE TABLE `libro` (
 
 LOCK TABLES `libro` WRITE;
 
+insert  into `libro`(`id_codigo`,`isbn`,`paginas`) values ('L001','97854975',490);
+insert  into `libro`(`id_codigo`,`isbn`,`paginas`) values ('L002','97884260',880);
+insert  into `libro`(`id_codigo`,`isbn`,`paginas`) values ('L003','97884983',96);
+insert  into `libro`(`id_codigo`,`isbn`,`paginas`) values ('L004','97884264',352);
+insert  into `libro`(`id_codigo`,`isbn`,`paginas`) values ('L005','9782712',512);
+insert  into `libro`(`id_codigo`,`isbn`,`paginas`) values ('L006','97881212',288);
+
 UNLOCK TABLES;
 
 /*Table structure for table `material_bibliografico` */
@@ -61,17 +73,28 @@ DROP TABLE IF EXISTS `material_bibliografico`;
 
 CREATE TABLE `material_bibliografico` (
   `id_codigo` varchar(20) NOT NULL,
-  `titulov` varchar(150) NOT NULL,
+  `titulo` varchar(150) NOT NULL,
   `autor` varchar(100) NOT NULL,
   `categoria` varchar(25) DEFAULT NULL,
   `fecha_registro` date DEFAULT NULL,
   `disponible` tinyint(1) DEFAULT NULL,
+  `tipo` varchar(20) NOT NULL,
+  `anio_publicacion` int NOT NULL,
+  `editorial` varchar(150) DEFAULT NULL,
+  `cantidad_disponible` int NOT NULL DEFAULT '0',
   PRIMARY KEY (`id_codigo`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 /*Data for the table `material_bibliografico` */
 
 LOCK TABLES `material_bibliografico` WRITE;
+
+insert  into `material_bibliografico`(`id_codigo`,`titulo`,`autor`,`categoria`,`fecha_registro`,`disponible`,`tipo`,`anio_publicacion`,`editorial`,`cantidad_disponible`) values ('L001','Cien años de soledad','Gabriel García Marquéz',NULL,'2026-11-14',0,'LIBRO',0,NULL,0);
+insert  into `material_bibliografico`(`id_codigo`,`titulo`,`autor`,`categoria`,`fecha_registro`,`disponible`,`tipo`,`anio_publicacion`,`editorial`,`cantidad_disponible`) values ('L002','Don Quijote de la Mancha','Miguel de Cervante',NULL,'2026-11-14',0,'LIBRO',0,NULL,0);
+insert  into `material_bibliografico`(`id_codigo`,`titulo`,`autor`,`categoria`,`fecha_registro`,`disponible`,`tipo`,`anio_publicacion`,`editorial`,`cantidad_disponible`) values ('L003','El principito','Antoine de saint-Exupéry',NULL,'2026-11-14',0,'LIBRO',0,NULL,0);
+insert  into `material_bibliografico`(`id_codigo`,`titulo`,`autor`,`categoria`,`fecha_registro`,`disponible`,`tipo`,`anio_publicacion`,`editorial`,`cantidad_disponible`) values ('L004','1984','George Orwel',NULL,'2026-11-14',0,'LIBRO',0,NULL,0);
+insert  into `material_bibliografico`(`id_codigo`,`titulo`,`autor`,`categoria`,`fecha_registro`,`disponible`,`tipo`,`anio_publicacion`,`editorial`,`cantidad_disponible`) values ('L005','Orgullo y prejucio','Jane austen',NULL,'2026-11-14',0,'LIBRO',0,NULL,0);
+insert  into `material_bibliografico`(`id_codigo`,`titulo`,`autor`,`categoria`,`fecha_registro`,`disponible`,`tipo`,`anio_publicacion`,`editorial`,`cantidad_disponible`) values ('L006','El hobbit','J.R.R Tolkien',NULL,'2026-11-14',1,'LIBRO',2022,'Booket',5);
 
 UNLOCK TABLES;
 
@@ -137,6 +160,9 @@ CREATE TABLE `usuario` (
 /*Data for the table `usuario` */
 
 LOCK TABLES `usuario` WRITE;
+
+insert  into `usuario`(`id_usuario`,`nombre`,`apellido`,`telefono`,`correo_electronico`,`fecha_registro`) values ('U001','Jose Fernando','Garcia Ruano','77612832','fernandogarcia@gmail.com','2026-11-14');
+insert  into `usuario`(`id_usuario`,`nombre`,`apellido`,`telefono`,`correo_electronico`,`fecha_registro`) values ('U002','Priscila Yamileth','Guzman Rivera','76212343','priscilap@gmail.com','2026-11-14');
 
 UNLOCK TABLES;
 

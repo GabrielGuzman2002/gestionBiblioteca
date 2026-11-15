@@ -187,6 +187,30 @@ public class MaterialDAO {
         }, "Error no se ha podido modificar el material");
     }
 
+    
+  public boolean modificar(String codigo, String titulo, String autor) {
+
+    return enTransaccion(con -> {
+
+        String sql = "UPDATE material_bibliografico "
+                + "SET titulo = ?, autor = ? "
+                + "WHERE id_codigo = ?";
+
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, titulo);
+            setAutor(ps, 2, autor);
+            ps.setString(3, codigo);
+
+            if (ps.executeUpdate() == 0) {
+                throw new SQLException(
+                        "El material " + codigo + " no existe"
+                );
+            }
+        }
+
+    }, "Error no se ha podido modificar el material");
+}
     //1.7 elimina el material (el formulario revisa antes que no tenga prestamos)
     public boolean eliminar(String codigo) {
         return enTransaccion(con -> {

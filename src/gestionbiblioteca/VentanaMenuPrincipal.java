@@ -283,7 +283,7 @@ public class VentanaMenuPrincipal extends javax.swing.JFrame {
 
     //se crea el boton para ir a registrar los libros desde la gestioMaterial
     private void btnRegistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarActionPerformed
-        new GestionMaterialesForm().setVisible(true);
+        new FormularioMaterial().setVisible(true);
     }//GEN-LAST:event_btnRegistrarActionPerformed
 
     private void btnDevolucionesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDevolucionesActionPerformed
